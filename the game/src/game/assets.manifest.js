@@ -9,6 +9,8 @@ const HERO = {
   hero2: `clever female engineer wearing turquoise clothes, dark protective sunglasses and a futuristic cooling backpack with glowing blue vents, short black hair, ${STYLE}`,
   hero3: `wilderness explorer wearing green desert clothing, a wide-brimmed leather hat and a round water container slung across the chest, sun-tanned skin, ${STYLE}`,
   hero4: `stocky mechanic wearing brown protective coveralls, heavy work gloves and a solar-panel equipment backpack, beard and welding goggles on the forehead, ${STYLE}`,
+  hero5: `elite desert warrior Layth The Blade, golden amber armor over beige clothes, curved scimitar on back, short black hair, orange scarf, ${STYLE}`,
+  hero6: `legendary mystic Zaynab Mirage Caller, long dark purple hair, indigo violet robes with gold filigree, soft purple energy aura, ${STYLE}`,
 }
 
 export default {
@@ -20,6 +22,10 @@ export default {
   hero3_run: { description: HERO.hero3, frames: 4, fps: 10, size: 72, loop: true },
   hero4_idle: { description: HERO.hero4, frames: 4, fps: 5, size: 72, loop: true },
   hero4_run: { description: HERO.hero4, frames: 4, fps: 10, size: 72, loop: true },
+  hero5_idle: { description: HERO.hero5, frames: 4, fps: 5, size: 72, loop: true },
+  hero5_run: { description: HERO.hero5, frames: 4, fps: 10, size: 72, loop: true },
+  hero6_idle: { description: HERO.hero6, frames: 4, fps: 5, size: 72, loop: true },
+  hero6_run: { description: HERO.hero6, frames: 4, fps: 10, size: 72, loop: true },
   scorpion_walk: {
     description: `an oversized sand scorpion, pale amber chitin and raised stinger, ${STYLE}`,
     frames: 4, fps: 8, size: 56, loop: true,

@@ -1,5 +1,5 @@
 /* Last Days of Heat — offline cache */
-const CACHE = 'ldoh-v1'
+const CACHE = 'ldoh-v2'
 const PRECACHE = [
   '/',
   '/index.html',
@@ -19,6 +19,10 @@ const PRECACHE = [
   '/heat/sprites/hero3_run.png',
   '/heat/sprites/hero4_idle.png',
   '/heat/sprites/hero4_run.png',
+  '/heat/sprites/hero5_idle.png',
+  '/heat/sprites/hero5_run.png',
+  '/heat/sprites/hero6_idle.png',
+  '/heat/sprites/hero6_run.png',
   '/heat/sprites/sand_tile.png',
   '/heat/sprites/scorpion_walk.png',
   '/heat/sprites/vulture_fly.png',

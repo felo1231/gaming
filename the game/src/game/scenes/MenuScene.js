@@ -106,10 +106,10 @@ export default class MenuScene extends Phaser.Scene {
         .setScale(Math.max(0.62, Math.min(1.15, cardH / 210)))
       sprite.play(hero.idle)
       if (locked) sprite.setAlpha(0.28).setTint(0x777777)
-      else if (hero.tint) sprite.setTint(hero.tint)
+      else if (hero.tint) sprite.setTint(hero.tint) // shop heroes with unique art leave tint null
 
       this.add
-        .text(cx, cardTop + cardH * 0.6, locked ? `${hero.nameAr} 🔒` : hero.elite ? `${hero.nameAr} م${hero.level}` : hero.name, {
+        .text(cx, cardTop + cardH * 0.6, locked ? `${hero.name} 🔒` : hero.elite ? `${hero.name} Lv${hero.level}` : hero.name, {
           fontFamily: 'Bebas Neue, sans-serif',
           fontSize: `${Math.round(Math.min(cardW * 0.19, cardH * 0.12))}px`,
           color: locked ? '#8a7454' : hero.accent,
@@ -117,7 +117,7 @@ export default class MenuScene extends Phaser.Scene {
         .setOrigin(0.5)
 
       this.add
-        .text(cx, cardTop + cardH * 0.7, (hero.roleAr || hero.role).toUpperCase(), {
+        .text(cx, cardTop + cardH * 0.7, (hero.role || hero.roleAr || '').toUpperCase(), {
           fontFamily: 'Bebas Neue, sans-serif',
           fontSize: `${Math.round(Math.max(9, Math.min(cardW * 0.105, 15)))}px`,
           color: '#f5e3c8',
@@ -126,7 +126,7 @@ export default class MenuScene extends Phaser.Scene {
         .setAlpha(locked ? 0.4 : 0.7)
 
       this.add
-        .text(cx, cardTop + cardH * 0.775, locked ? `🪙${hero.cost.coins} + 🎟️${hero.cost.ep} في المتجر` : hero.elite ? hero.perk : `${hero.perk}${hero.level > 1 ? ` · م${hero.level}` : ''}`, {
+        .text(cx, cardTop + cardH * 0.775, locked ? `🪙${hero.cost.coins} + 🎟️${hero.cost.ep} في المتجر` : hero.elite ? hero.perk : `${hero.perk}${hero.level > 1 ? ` · Lv${hero.level}` : ''}`, {
           fontFamily: 'Outfit, sans-serif',
           fontSize: `${Math.max(8, Math.round(cardW * 0.062))}px`,
           color: locked ? '#6b5a45' : '#cbb79b',

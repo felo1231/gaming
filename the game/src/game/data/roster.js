@@ -20,18 +20,24 @@ export function getRoster() {
     }
   })
   for (const e of SHOP_HEROES) {
-    const src = HEROES.find((h) => h.id === e.sprite) || HEROES[0]
+    // Fallback base for any missing fields (legacy)
+    const src = HEROES.find((h) => h.id === (e.sprite?.startsWith?.('hero') && e.sprite.length <= 5 ? e.sprite : null)) || HEROES[0]
     const m = heroLevelMuls(e.id)
+    const idle = e.idle || `${e.sprite}_idle` || src.idle
+    const run = e.run || `${e.sprite}_run` || src.run
     base.push({
       ...src,
       id: e.id,
       name: e.name,
-      nameAr: e.nameAr,
+      nameAr: e.name, // English UI
       role: e.role,
-      roleAr: e.roleAr,
+      roleAr: e.role, // English UI
+      idle,
+      run,
+      accent: e.accent || src.accent,
       elite: true,
       owned: ownsHero(e.id),
-      tint: e.tint,
+      tint: e.tint || null,
       cost: e.cost,
       perk: e.perk,
       level: heroLevel(e.id),
@@ -41,7 +47,7 @@ export function getRoster() {
       heatMul: e.stats.heatMul * m.heatMul,
       waterMul: e.stats.waterMul * m.waterMul,
       craftMul: e.stats.craftMul * m.craftMul,
-      bars: { ...src.bars },
+      bars: e.bars ? { ...e.bars } : { ...src.bars },
     })
   }
   return base
