@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm --prefix \"./the game\" install --include=dev",
+  "buildCommand": "npm --prefix \"./the game\" run build",
+  "outputDirectory": "the game/dist",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

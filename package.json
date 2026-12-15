@@ -1,0 +1,8 @@
+{
+  "name": "gaming-root",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix \"./the game\" install --include=dev && npm --prefix \"./the game\" run build",
+    "dev": "npm --prefix \"./the game\" run dev"
+  }
+}
