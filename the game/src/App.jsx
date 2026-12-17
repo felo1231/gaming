@@ -15,6 +15,9 @@ import MapPanel from './components/MapPanel'
 import NotesPanel from './components/NotesPanel'
 import AuthGate from './components/AuthGate'
 import EventsHub from './components/EventsHub'
+import StoryIntro from './components/StoryIntro'
+import MailBox from './components/MailBox'
+import { storySeen, unreadCount } from './lib/mail'
 import { readCaches } from './lib/ledger'
 import { clearSession, readSession } from './lib/session'
 import { setSfxMuted } from './game/systems/audio'
@@ -43,6 +46,9 @@ export default function App() {
   const [muted, setMuted] = useState(false)
   const [revivesUsed, setRevivesUsed] = useState(0)
   const [online, setOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true)
+  const [showStory, setShowStory] = useState(() => !storySeen())
+  const [mailTick, setMailTick] = useState(0)
+  const mailUnread = (() => { void mailTick; return unreadCount() })()
   const playRef = useRef(null)
   const menuRef = useRef(null)
   const audioRef = useRef(null)
@@ -225,12 +231,12 @@ export default function App() {
             <span className="font-display tracking-wider text-primary/90">{session.name}</span>
             <span className="text-secondary/35">·</span>
             <span className="uppercase tracking-[0.12em] text-secondary/45">
-              {session.mode === 'google' ? 'Google' : 'Guest'}
+              {session.mode === 'google' ? 'جوجل' : 'ضيف'}
             </span>
             {!online && (
               <>
                 <span className="text-secondary/35">·</span>
-                <span className="uppercase tracking-[0.12em] text-amber-300/80">Offline</span>
+                <span className="uppercase tracking-[0.12em] text-amber-300/80">غير متصل</span>
               </>
             )}
           </div>
@@ -251,10 +257,21 @@ export default function App() {
           >
             <button
               onClick={() => setPanel('hub')}
-              className="rounded-full px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-black active:scale-95"
+              className="rounded-full px-3 py-2 text-[10px] tracking-[0.08em] text-black active:scale-95"
               style={{ background: 'linear-gradient(160deg,#ffd479,#ff7a1a)' }}
             >
               🎪 الأحداث
+            </button>
+            <button
+              onClick={() => setPanel('mail')}
+              className="relative scorch-chip rounded-full px-3 py-2 text-[10px] tracking-[0.08em] text-primary/90 active:scale-95"
+            >
+              📬 البريد
+              {mailUnread > 0 && (
+                <span className="absolute -left-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold text-black">
+                  {mailUnread}
+                </span>
+              )}
             </button>
             <button
               onClick={() => setPanel('notes')}
@@ -297,6 +314,22 @@ export default function App() {
       {panel === 'map' && hud && <MapPanel hud={hud} onClose={closePanel} />}
       {panel === 'board' && <Leaderboard onClose={closePanel} />}
       {panel === 'notes' && <NotesPanel onClose={closePanel} />}
+      {panel === 'mail' && (
+        <MailBox
+          onClose={() => {
+            closePanel()
+            setMailTick((n) => n + 1)
+          }}
+        />
+      )}
+      {showStory && session && (
+        <StoryIntro
+          onDone={() => {
+            setShowStory(false)
+            setMailTick((n) => n + 1)
+          }}
+        />
+      )}
       {panel === 'hub' && (
         <EventsHub
           onClose={closePanel}

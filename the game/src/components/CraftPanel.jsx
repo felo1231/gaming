@@ -57,7 +57,7 @@ export default function CraftPanel({ hud, onCraft, onClose, feedback }) {
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-display text-[15px] tracking-wide text-secondary">{rec.name}</span>
                       {built ? (
-                        <span className="text-[9px] uppercase tracking-widest text-emerald-300">Built</span>
+                        <span className="text-[9px] uppercase tracking-widest text-emerald-300">مبني</span>
                       ) : (
                         <span className="flex shrink-0 gap-1.5">
                           {Object.entries(c).map(([k, v]) => (
@@ -80,7 +80,7 @@ export default function CraftPanel({ hud, onCraft, onClose, feedback }) {
                       </span>
                       {isBroken && (
                         <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-[8.5px] uppercase tracking-[0.12em] text-red-300">
-                          Broken
+                          مكسور
                         </span>
                       )}
                       {rec.kind === 'gear' && gear[rec.id] && !isBroken && (
@@ -111,9 +111,9 @@ export default function CraftPanel({ hud, onCraft, onClose, feedback }) {
       >
         <div className="mb-3 flex items-center justify-between">
           <div>
-            <div className="font-display text-2xl tracking-wider text-secondary">WORKBENCH</div>
+            <div className="font-display text-2xl tracking-wider text-secondary">ورشة الصنع</div>
             <div className="text-[10px] uppercase tracking-[0.16em] text-secondary/40">
-              Scavenged parts → survival gear{mul < 1 ? ' · cheaper for your trade' : ''}
+              خردة → معدات بقاء{mul < 1 ? ' · أرخص لحرفتك' : ''}
             </div>
           </div>
           <button
@@ -132,16 +132,16 @@ export default function CraftPanel({ hud, onCraft, onClose, feedback }) {
 
         {broken && (
           <div className="mb-3 rounded-lg border border-red-400/40 bg-red-500/10 px-3 py-2 text-[11px] text-red-200">
-            Your {broken} is offline. Repair it below or it stays dead.
+            {broken} خارج الخدمة. أصلحها بالأسفل وإلا تبقى ميتة.
           </div>
         )}
 
-        {section('Field kit', 'instant')}
-        {section('Shelter', 'shelter')}
-        {section('Cooling gear', 'gear')}
+        {section('حقيبة الميدان', 'instant')}
+        {section('مأوى', 'shelter')}
+        {section('معدات التبريد', 'gear')}
 
         <div className="pt-1 text-center text-[9.5px] uppercase tracking-[0.14em] text-secondary/30">
-          Shelters are pitched where you stand
+          المآوي تُنصب حيث تقف
         </div>
       </div>
     </div>,

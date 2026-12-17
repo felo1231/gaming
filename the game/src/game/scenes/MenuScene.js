@@ -32,7 +32,7 @@ export default class MenuScene extends Phaser.Scene {
     const titleSize = Math.min(66, W * 0.145)
 
     this.add
-      .text(W / 2, Math.max(56, H * 0.085), 'SCORCHQUEST', {
+      .text(W / 2, Math.max(56, H * 0.085), 'سكورش كويست', {
         fontFamily: 'Bebas Neue, sans-serif',
         fontSize: `${titleSize}px`,
         color: '#ffd9a0',
@@ -43,7 +43,7 @@ export default class MenuScene extends Phaser.Scene {
       .setShadow(0, 6, '#00000088', 14, true, true)
 
     this.add
-      .text(W / 2, Math.max(56, H * 0.085) + titleSize * 0.55, 'LAST DAYS OF HEAT', {
+      .text(W / 2, Math.max(56, H * 0.085) + titleSize * 0.55, 'أيام الحر الأخيرة', {
         fontFamily: 'Bebas Neue, sans-serif',
         fontSize: `${Math.max(15, Math.min(22, W * 0.05))}px`,
         color: '#ff9d3d',
@@ -54,8 +54,8 @@ export default class MenuScene extends Phaser.Scene {
     const vet = Math.min(3, Math.floor(best / 1500))
     const bestLine =
       best > 0
-        ? `BEST RUN ${best}  ·  ${rankFor(best).name.toUpperCase()}${vet > 0 ? `  ·  VETERAN +${vet} WATER` : ''}`
-        : 'NO RUN RECORDED YET'
+        ? `أفضل جولة ${best}  ·  ${rankFor(best).name}${vet > 0 ? `  ·  مخضرم +${vet} ماء` : ''}`
+        : 'لا جولات مسجّلة بعد'
     this.add
       .text(W / 2, Math.max(56, H * 0.085) + titleSize * 0.55 + 24, bestLine, {
         fontFamily: 'Bebas Neue, sans-serif',
@@ -109,7 +109,7 @@ export default class MenuScene extends Phaser.Scene {
       else if (hero.tint) sprite.setTint(hero.tint) // shop heroes with unique art leave tint null
 
       this.add
-        .text(cx, cardTop + cardH * 0.6, locked ? `${hero.name} 🔒` : hero.elite ? `${hero.name} Lv${hero.level}` : hero.name, {
+        .text(cx, cardTop + cardH * 0.6, locked ? `${hero.name} 🔒` : hero.elite ? `${hero.name} م${hero.level}` : hero.name, {
           fontFamily: 'Bebas Neue, sans-serif',
           fontSize: `${Math.round(Math.min(cardW * 0.19, cardH * 0.12))}px`,
           color: locked ? '#8a7454' : hero.accent,
@@ -126,7 +126,7 @@ export default class MenuScene extends Phaser.Scene {
         .setAlpha(locked ? 0.4 : 0.7)
 
       this.add
-        .text(cx, cardTop + cardH * 0.775, locked ? `🪙${hero.cost.coins} + 🎟️${hero.cost.ep} في المتجر` : hero.elite ? hero.perk : `${hero.perk}${hero.level > 1 ? ` · Lv${hero.level}` : ''}`, {
+        .text(cx, cardTop + cardH * 0.775, locked ? `🪙${hero.cost.coins} + 🎟️${hero.cost.ep} في المتجر` : hero.elite ? hero.perk : `${hero.perk}${hero.level > 1 ? ` · م${hero.level}` : ''}`, {
           fontFamily: 'Outfit, sans-serif',
           fontSize: `${Math.max(8, Math.round(cardW * 0.062))}px`,
           color: locked ? '#6b5a45' : '#cbb79b',
@@ -158,7 +158,7 @@ export default class MenuScene extends Phaser.Scene {
     })
 
     this.add
-      .text(W / 2, Math.min(H - 40, gridTop + gridH + 22), 'TAP A SURVIVOR TO BEGIN', {
+      .text(W / 2, Math.min(H - 40, gridTop + gridH + 22), 'اضغط على ناجٍ للبدء', {
         fontFamily: 'Bebas Neue, sans-serif',
         fontSize: '17px',
         color: '#ffb968',
@@ -170,7 +170,7 @@ export default class MenuScene extends Phaser.Scene {
       .text(
         W / 2,
         Math.min(H - 18, gridTop + gridH + 44),
-        'Walk: tap or drag  ·  Gather: walk over supplies  ·  Craft: workbench',
+        'المشي: اضغط أو اسحب  ·  الجمع: امشِ فوق المؤن  ·  الصنع: الورشة',
         {
           fontFamily: 'Outfit, sans-serif',
           fontSize: '10px',

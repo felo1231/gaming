@@ -14,7 +14,7 @@ export default function Leaderboard({ onClose }) {
   return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-end justify-center md:items-center"
-      style={{ height: 'var(--visual-height, 100dvh)' }}
+      style={{ height: 'var(--visual-height, 100dvh)' }} dir="rtl"
     >
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
       <div
@@ -24,10 +24,10 @@ export default function Leaderboard({ onClose }) {
         <div className="mb-3 flex items-center justify-between">
           <div>
             <div className="font-display text-2xl tracking-wider text-secondary">
-              {tab === 'runs' ? 'SURVIVOR LEDGER' : 'SCAVENGER BOARD'}
+              {tab === 'runs' ? 'سجل الناجين' : 'لوحة الملتقطين'}
             </div>
             <div className="text-[10px] uppercase tracking-[0.16em] text-secondary/40">
-              {tab === 'runs' ? 'Highest scores on this device' : 'Most resources hauled in a single run'}
+              {tab === 'runs' ? 'أعلى النقاط على هذا الجهاز' : 'أكثر موارد في جولة واحدة'}
             </div>
           </div>
           <button onClick={onClose} className="h-10 w-10 rounded-full border border-white/15 text-secondary/70 active:scale-95">
@@ -42,7 +42,7 @@ export default function Leaderboard({ onClose }) {
               tab === 'runs' ? 'border-primary/50 bg-primary/15 text-primary' : 'border-white/10 bg-white/[0.03] text-secondary/60'
             }`}
           >
-            BEST RUNS
+            أفضل الجولات
           </button>
           <button
             onClick={() => setTab('scav')}
@@ -50,7 +50,7 @@ export default function Leaderboard({ onClose }) {
               tab === 'scav' ? 'border-primary/50 bg-primary/15 text-primary' : 'border-white/10 bg-white/[0.03] text-secondary/60'
             }`}
           >
-            TOP SCAVENGERS
+            كبار الملتقطين
           </button>
         </div>
 
@@ -59,7 +59,7 @@ export default function Leaderboard({ onClose }) {
             {runs.length === 0 && (
               <div className="py-10 text-center">
                 <div className="mb-2 text-3xl">🏜️</div>
-                <div className="text-[12px] text-secondary/55">No survivor has been recorded yet. Be the first to last a day.</div>
+                <div className="text-[12px] text-secondary/55">لا ناجين مسجّلين بعد. كن أول من يصمد يوماً.</div>
               </div>
             )}
             <div className="space-y-1.5">

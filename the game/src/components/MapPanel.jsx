@@ -11,7 +11,7 @@ export default function MapPanel({ hud, onClose }) {
   return createPortal(
     <div
       className="fixed inset-0 z-40 flex items-end justify-center md:items-center"
-      style={{ height: 'var(--visual-height, 100dvh)' }}
+      style={{ height: 'var(--visual-height, 100dvh)' }} dir="rtl"
     >
       <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
       <div
@@ -20,9 +20,9 @@ export default function MapPanel({ hud, onClose }) {
       >
         <div className="mb-3 flex items-center justify-between">
           <div>
-            <div className="font-display text-2xl tracking-wider text-secondary">THE WASTES</div>
+            <div className="font-display text-2xl tracking-wider text-secondary">الخراب</div>
             <div className="text-[10px] uppercase tracking-[0.16em] text-secondary/40">
-              {seen.size}/6 regions charted · {hud.drops?.length ? `${hud.drops.length} crate in reach` : 'no crates in reach'}
+              {seen.size}/6 مناطق مُستكشفة · {hud.drops?.length ? `${hud.drops.length} صندوق قريب` : 'لا صناديق قريبة'}
             </div>
           </div>
           <button
@@ -41,13 +41,13 @@ export default function MapPanel({ hud, onClose }) {
 
         <div className="mb-3 flex flex-wrap items-center gap-3 text-[9px] uppercase tracking-[0.14em] text-secondary/50">
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2 w-2 rounded-full bg-white ring-2 ring-primary" /> You
+            <span className="inline-block h-2 w-2 rounded-full bg-white ring-2 ring-primary" /> أنت
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2 w-2 rounded-sm bg-[#8ff0d8]" /> Supply crate
+            <span className="inline-block h-2 w-2 rounded-sm bg-[#8ff0d8]" /> صندوق إمداد
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#ffb066]/70" /> Your shelter
+            <span className="inline-block h-2 w-2 rounded-full bg-[#ffb066]/70" /> أنتr shelter
           </span>
         </div>
 

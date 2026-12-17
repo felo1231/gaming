@@ -283,11 +283,11 @@ function ShopTab({ s, giftMsg, openGift }) {
                 <div key={h.id} className="flex items-center gap-2 rounded-xl bg-black/25 p-2">
                   <span className="text-xl">🔒</span>
                   <div className="flex-1">
-                    <div className="text-[12px] font-semibold text-secondary">{h.name} · {h.role}</div>
+                    <div className="text-[12px] font-semibold text-secondary">{h.nameAr || h.name} · {h.roleAr || h.role}</div>
                     <div className="text-[10px] text-secondary/50">{h.perk}</div>
                   </div>
                   <button
-                    onClick={() => say(buyHero(h.id, h.cost) ? `✅ ${h.name} joined your team!` : '❌ تحتاج عملات ونقاط أكثر')}
+                    onClick={() => say(buyHero(h.id, h.cost) ? `✅ انضم ${h.nameAr || h.name} لفريقك!` : '❌ تحتاج عملات ونقاط أكثر')}
                     className="rounded-lg bg-[#8FF0D8] px-2.5 py-1.5 text-[10px] font-bold text-black active:scale-95"
                   >
                     🪙{h.cost.coins} 🎟️{h.cost.ep}
@@ -300,11 +300,11 @@ function ShopTab({ s, giftMsg, openGift }) {
               <div key={h.id} className="flex items-center gap-2 rounded-xl bg-black/25 p-2">
                 <span className="text-xl">🦸</span>
                 <div className="flex-1">
-                  <div className="text-[12px] font-semibold text-secondary">{h.name} <span className="text-[#FFE066]">Lv {lvl}</span></div>
+                  <div className="text-[12px] font-semibold text-secondary">{h.nameAr || h.name} <span className="text-[#FFE066]">م {lvl}</span></div>
                   <div className="text-[10px] text-secondary/50">سرعة +{Math.round((lvl - 1) * 3)}% · جمع +{Math.round((lvl - 1) * 4)}% · حرارة −{Math.round((lvl - 1) * 2)}%</div>
                 </div>
                 <button
-                  onClick={() => say(buyHeroLevel(h.id, cost) ? `✅ ${h.name} reached level ${lvl + 1}` : '❌ لا توجد عملات كافية')}
+                  onClick={() => say(buyHeroLevel(h.id, cost) ? `✅ ${h.nameAr || h.name} وصل للمستوى ${lvl + 1}` : '❌ لا توجد عملات كافية')}
                   className="rounded-lg bg-[#ff7a1a] px-2.5 py-1.5 text-[10px] font-bold text-black active:scale-95"
                 >
                   ترقية 🪙{cost.coins}

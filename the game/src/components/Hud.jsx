@@ -95,7 +95,7 @@ export default function Hud({ hud, onCraft, onBoard, onMap, muted, onToggleMute 
 
             <div className="mt-2 flex items-center justify-between gap-2 text-[9px] uppercase tracking-[0.14em]">
               <div className="flex min-w-0 items-center gap-2">
-                <span className="font-semibold text-secondary/70">DAY {hud.day}</span>
+                <span className="font-semibold text-secondary/70">يوم {hud.day}</span>
                 <span className="text-secondary/35">·</span>
                 <span className="text-secondary/60">{clock}</span>
                 <span className={`truncate ${weatherColor}`}>
@@ -208,7 +208,7 @@ export default function Hud({ hud, onCraft, onBoard, onMap, muted, onToggleMute 
               className="h-14 rounded-2xl px-5 font-display text-xl tracking-wider text-black shadow-lg transition active:scale-95"
               style={{ background: 'linear-gradient(160deg,#ffb15c,#ff7a1a)' }}
             >
-              CRAFT
+              صنع
             </button>
           </div>
         </div>

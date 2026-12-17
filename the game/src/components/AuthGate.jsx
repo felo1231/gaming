@@ -12,7 +12,7 @@ function parseJwt(token) {
 }
 
 export default function AuthGate({ onDone }) {
-  const [guestName, setGuestName] = useState('Guest')
+  const [guestName, setGuestName] = useState('ضيف')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const [online, setOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true)
@@ -43,7 +43,7 @@ export default function AuthGate({ onDone }) {
           callback: (res) => {
             const profile = parseJwt(res.credential)
             if (!profile) {
-              setErr('Could not read Google profile.')
+              setErr('تعذر قراءة حساب جوجل.')
               return
             }
             const session = continueWithGoogle({
@@ -64,10 +64,11 @@ export default function AuthGate({ onDone }) {
           shape: 'pill',
           text: 'continue_with',
           width: 280,
+          locale: 'ar',
         })
         setGoogleReady(true)
       } catch (e) {
-        setErr('Google sign-in failed to load.')
+        setErr('فشل تحميل تسجيل جوجل.')
       }
     }
 
@@ -82,7 +83,7 @@ export default function AuthGate({ onDone }) {
     s.src = 'https://accounts.google.com/gsi/client'
     s.async = true
     s.onload = mount
-    s.onerror = () => setErr('Could not reach Google. Play as guest offline.')
+    s.onerror = () => setErr('تعذر الوصول لجوجل. العب كضيف بدون إنترنت.')
     document.head.appendChild(s)
     return () => {
       cancelled = true
@@ -96,13 +97,13 @@ export default function AuthGate({ onDone }) {
   }
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4" style={{ background: 'rgba(10,6,4,0.92)' }}>
+    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4" style={{ background: 'rgba(10,6,4,0.92)' }} dir="rtl">
       <div className="scorch-panel rise-in w-full max-w-md rounded-3xl p-6">
         <div className="text-center">
-          <div className="text-[10px] uppercase tracking-[0.28em] text-primary/70">Scorchquest</div>
-          <div className="mt-1 font-display text-4xl tracking-wider text-secondary">LAST DAYS OF HEAT</div>
-          <div className="mt-2 text-[12px] leading-snug text-secondary/55">
-            Sign in with Google or enter the wastes as a guest. After the first visit the game works offline.
+          <div className="text-[10px] tracking-[0.28em] text-primary/70">سكورش كويست</div>
+          <div className="mt-1 font-display text-3xl tracking-wider text-secondary">أيام الحر الأخيرة</div>
+          <div className="mt-2 text-[12px] leading-6 text-secondary/55">
+            سجّل بجوجل أو ادخل كضيف. بعد أول زيارة تعمل اللعبة بدون إنترنت.
           </div>
         </div>
 
@@ -111,30 +112,30 @@ export default function AuthGate({ onDone }) {
             <div className="flex flex-col items-center gap-2">
               <div ref={btnRef} className="min-h-[44px]" />
               {!googleReady && (
-                <div className="text-[10px] uppercase tracking-[0.16em] text-secondary/40">Loading Google…</div>
+                <div className="text-[10px] text-secondary/40">جاري تحميل جوجل…</div>
               )}
             </div>
           ) : (
             <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-center text-[11px] text-secondary/50">
               {online
-                ? 'Google sign-in is optional. Add VITE_GOOGLE_CLIENT_ID to enable it, or continue as guest.'
-                : 'You are offline — guest play still works with full game features.'}
+                ? 'تسجيل جوجل اختياري. أضف VITE_GOOGLE_CLIENT_ID أو كمّل كضيف.'
+                : 'أنت غير متصل — اللعب كضيف يعمل بكل الميزات.'}
             </div>
           )}
 
           <div className="relative flex items-center gap-3 py-1">
             <div className="h-px flex-1 bg-white/10" />
-            <span className="text-[9px] uppercase tracking-[0.2em] text-secondary/35">or</span>
+            <span className="text-[9px] text-secondary/35">أو</span>
             <div className="h-px flex-1 bg-white/10" />
           </div>
 
           <div>
-            <div className="mb-1.5 text-[9.5px] uppercase tracking-[0.18em] text-secondary/45">Play as guest</div>
+            <div className="mb-1.5 text-[9.5px] text-secondary/45">العب كضيف</div>
             <input
               value={guestName}
               onChange={(e) => setGuestName(e.target.value)}
               maxLength={18}
-              placeholder="Your name"
+              placeholder="اسمك"
               className="mb-2 w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2.5 text-[13px] text-secondary placeholder:text-secondary/25 outline-none focus:border-primary/60"
             />
             <button
@@ -143,14 +144,14 @@ export default function AuthGate({ onDone }) {
               className="w-full rounded-xl py-3 font-display text-lg tracking-wider text-black active:scale-[0.98] disabled:opacity-60"
               style={{ background: 'linear-gradient(160deg,#ffb15c,#ff7a1a)' }}
             >
-              CONTINUE AS GUEST
+              ادخل كضيف
             </button>
           </div>
 
           {err && <div className="text-center text-[11px] text-red-300/90">{err}</div>}
 
           <div className="text-center text-[10px] text-secondary/35">
-            {online ? '● Online' : '○ Offline — local save only'} · Ledger stays on this device
+            {online ? '● متصل' : '○ غير متصل — حفظ محلي فقط'} · السجل على هذا الجهاز
           </div>
         </div>
       </div>
