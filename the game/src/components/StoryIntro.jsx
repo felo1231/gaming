@@ -63,8 +63,13 @@ export default function StoryIntro({ onDone }) {
             className="aspect-video w-full bg-black object-cover"
             playsInline
             controls
+            preload="auto"
             onEnded={() => setEnded(true)}
+            onError={() => setEnded(true)}
           />
+          <p className="px-2 py-1 text-center text-[10px] text-secondary/40">
+            لو الفيديو لم يظهر: اضغط «متابعة للدليل» — أو ضع فيديو جديد في public/heat/story.mp4
+          </p>
           <div className="pointer-events-none absolute bottom-2 right-2 flex items-center gap-2 rounded-full bg-black/55 px-2 py-1">
             <img src={GUIDE_IMG} alt="" className="h-8 w-8 rounded-full object-cover object-top" />
             <span className="text-[10px] text-secondary/90">رامي يروي القصة</span>
