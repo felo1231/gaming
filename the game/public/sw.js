@@ -1,5 +1,5 @@
 /* Last Days of Heat — offline cache */
-const CACHE = 'ldoh-v2'
+const CACHE = 'ldoh-v3'
 const PRECACHE = [
   '/',
   '/index.html',
