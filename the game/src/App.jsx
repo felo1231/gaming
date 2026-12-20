@@ -49,7 +49,7 @@ export default function App() {
   const [muted, setMuted] = useState(false)
   const [revivesUsed, setRevivesUsed] = useState(0)
   const [online, setOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true)
-  const [showStory, setShowStory] = useState(() => !storySeen())
+  const [showStory, setShowStory] = useState(() => !storySeen(readSession()))
   const [forceStory, setForceStory] = useState(false) // إعادة فتح الفيديو/الدليل من القائمة
   const [ecoTip, setEcoTip] = useState(null)
   const ecoCooldown = useRef(0)
@@ -142,6 +142,9 @@ export default function App() {
 
   const onAuthDone = useCallback((s) => {
     setSession(s)
+    // New guest / Google account: always re-check story for THIS user
+    setShowStory(!storySeen(s))
+    setForceStory(false)
   }, [])
 
   const signOut = () => {
@@ -399,6 +402,7 @@ export default function App() {
       )}
       {(showStory || forceStory) && session && (
         <StoryIntro
+          session={session}
           onDone={() => {
             setShowStory(false)
             setForceStory((wasForce) => {
